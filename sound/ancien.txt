@@ -1,0 +1,65 @@
+/*
+
+let age = 20;
+let prenom = "Jérémy";
+let btn_plus = document.getElementById("btn_plus");
+let btn_moins = document.getElementById("btn_moins");
+let compteur = document.getElementById("compteur");
+let random = document.getElementById("btn_aleatoire");
+
+let val_comp = 0;
+
+
+
+
+document.getElementById("titre").textContent = age;
+
+
+document.getElementById("p1").textContent = "Salut " + prenom;
+document.getElementById("p2").textContent = "Tu as " + age;
+
+
+btn_plus.addEventListener("click" ,function(){
+    val_comp = val_comp + 1 ;
+    document.getElementById("compteur").textContent = "Compteur = "+ val_comp;
+    
+})
+
+btn_moins.addEventListener("click" ,function(){
+    val_comp = val_comp - 1 ;
+    document.getElementById("compteur").textContent = "Compteur = "+ val_comp;
+    
+})
+
+
+random.addEventListener("click", function() {
+    console.log("Je clique !");
+    val_comp = Math.random() *100;
+    val_comp = Math.floor(val_comp);
+    document.getElementById("compteur").textContent = "Compteur = "+ val_comp;
+
+
+})
+
+
+
+
+
+
+<h1 id="titre">
+    Test
+</h1>
+
+
+<p id="p1">
+    Salut PRENOM
+</p>
+
+<p id="p2">
+    Tu as AGE 
+</p>
+
+<h2 id="compteur"> Compteur : </h2>
+<button id="btn_plus">  + </button>
+<button id="btn_moins">  - </button>
+<button id = "btn_aleatoire"> random </button>
