@@ -1,0 +1,97 @@
+<!DOCTYPE html> 
+
+
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aitken</title>
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+
+</head>
+
+
+<div data-include="../includes/header.html"></div>
+
+
+<video autoplay muted loop playsinline id="bg-video">
+        <source src="../Asset/Movie/video_fond_stay_in_moment.webm" type="video/webm">
+    </video>
+
+
+<main class="page-projet" data-projet="House">
+
+    <div class="fond_projet"> </div>
+        <h2 class=titre_projet>Stay In One Moment</h2>
+        <section class="music-box">
+            
+
+            <audio id="music" loop>
+                <source src="" type="audio/wav">
+            </audio>
+            <h3 id="musique_en_cours">Musique en cours </h3>
+            <div class="progression-musique">
+                <span id="temps_actuel">0:00</span>
+
+                <input
+                    type="range"
+                    id="progression"
+                    min="0"
+                    max="100"
+                    value="0"
+                >
+
+                <span id="temps_total">0:00</span>
+            </div>
+            <div class="btn_change_play">
+            <button id="musique_precedente">⏪</button>
+            <button class="btn_music" id="btn_music" onclick="toggleMusic()"> ▶️ </button>
+            <button id="musique_suivante">⏩</button>
+            </div>
+            <div class="controle_musique"> 
+                 <button id="btn_volume" class="volume-btn" onclick="toggleMute()">🔊</button>
+
+                <div class="volume-slider">
+                    <input
+                        type="range"
+                        id="volume"
+                        min="0"
+                        max="100"
+                        value="50"
+                        oninput="changerVolume(this.value)"
+                    >
+                </div>
+            </div>
+        </section>
+
+        <div class="resume">
+            <h3>Explication : </h3>
+            <p class="paragraphe_projet"> Du saxo des voix et merci beaucoup Cylia pour le chant</p>
+        </div>
+        <section class="viewer">
+
+        <button class="btn_change_modele" onclick="precedentModele_Aitken()"><</button>
+
+            <model-viewer
+                id="viewer"
+                src="../Asset/Model/Perso_AitkenV6.glb"
+                auto-rotate interaction-prompt="none"
+                rotation-per-second="40deg" 
+                camera-controls 
+                camera-orbit="0deg 75deg 15m">
+                
+            </model-viewer>
+
+            <button class="btn_change_modele" onclick="suivantModele_Aitken()">></button>
+        </section>
+
+</main>
+
+<script src="../Asset/Js/script_volume.js"></script>
+<script src="../Asset/Js/script_changer_modele3d.js"></script>
+<script src="../Asset/Js/includes.js"></script>
+
+
+
+<div data-include="../includes/footer.html"></div>
