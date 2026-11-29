@@ -1,0 +1,607 @@
+
+
+.page-projet {
+    margin:50px;
+    min-height: 100vh;
+
+    display: grid;
+
+    grid-template-columns: minmax(350px, 550px) minmax(500px, 650px);
+    grid-template-rows: auto auto 1fr;
+
+    grid-template-areas:
+        "titre viewer"
+        "music viewer"
+        "resume viewer";
+
+    column-gap: 80px;
+    row-gap: 35px;
+
+    justify-content: center;
+    align-items: start;
+
+    padding: 100px 8% 80px;
+
+    box-sizing: border-box;
+
+    position: relative;
+}
+
+.fond_projet {
+    position: absolute;
+
+    top: 60px;
+    left: 50%;
+
+    width: 1500px;
+    height: 800px;
+
+    transform: translateX(-50%);
+
+    background: rgba(255, 255, 255, 0.12);
+
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+
+    border-radius: 20px;
+
+    z-index: 0;
+}
+
+.titre_projet,
+.music-box,
+.resume,
+.viewer {
+    position: relative;
+    z-index: 1;
+}
+
+.titre_projet {
+    grid-area: titre;
+
+    margin: 0;
+
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 600;
+
+    line-height: 1;
+
+    letter-spacing: -2px;
+}
+
+
+
+
+
+/* Bloc musique */
+.music-box {
+    grid-area: music;
+
+    width: 100%;
+
+    padding: 10px 0;
+
+    background: none;
+    backdrop-filter: none;
+
+    border-radius: 0;
+}
+
+
+.controle_musique {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.volume-btn, .btn_music, #musique_precedente , #musique_suivante  {
+    width: 40px;
+    height: 40px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+
+    cursor: pointer;
+
+    font-size: 18px;
+
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.volume-btn:hover, .btn_music:hover, #musique_precedente:hover , #musique_suivante:hover {
+    transform: scale(1.1);
+}
+
+.volume-slider {
+    width: 0;
+    overflow: hidden;
+
+    transition: width 0.3s ease;
+}
+.controle_musique:hover .volume-slider {
+    width: 180px;
+}
+
+
+#volume {
+    width: 220px;
+    cursor: pointer;
+}
+
+
+
+
+.resume {
+    grid-area: resume;
+
+    width: 100%;
+    max-width: 520px;
+
+    height: auto;
+
+
+    display: block;
+
+    padding: 30px 0;
+
+    box-sizing: border-box;
+
+
+    background: rgba(17, 17, 17, 0.76);
+
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+
+    border-radius: 20px;
+    
+    padding: 2em;
+
+}
+
+.resume h3 {
+    margin: 0 0 25px;
+
+    color: white;
+
+    font-size: 28px;
+
+    font-weight: 500;
+
+
+    letter-spacing: 4px;
+}
+.paragraphe_projet {
+    color: white;
+}
+
+.viewer {
+    grid-area: viewer;
+
+    width: 100%;
+    height: 750px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    position: sticky;
+    top: 80px;
+}
+
+.modele3d {
+    width: 500px;
+    height: 500px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+
+    border-radius: 20px;
+}
+
+
+model-viewer {
+    width: 100%;
+    height: 750px;
+
+    background: transparent;
+}
+    
+model-viewer::part(default-progress-bar) {
+    display: none;
+}
+
+.btn_change_modele {
+    width: 35px;
+    height: 35px;
+
+    flex-shrink: 0;
+
+    border: 1px solid rgba(255,255,255,0.4);
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    color: white;
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.btn_change_modele:hover {
+    background: rgba(255,255,255,0.15);
+
+    transform: scale(1.1);
+    
+    
+}
+
+
+.btn_change_play {
+    display: flex;
+    justify-content: start ;
+    flex-direction:row ;
+    gap: 15px;
+    padding-bottom: 10px;
+}
+
+/* =========================================
+   RESPONSIVE - PAGE PROJET
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    .page-projet {
+        margin: 0;
+        min-height: 100vh;
+
+        display: grid;
+
+        grid-template-columns: 1fr;
+
+        grid-template-rows: auto;
+
+        grid-template-areas:
+            "titre"
+            "music"
+            "viewer"
+            "resume";
+
+        column-gap: 0;
+        row-gap: 25px;
+
+        justify-content: center;
+        align-items: start;
+
+        padding: 80px 20px 50px;
+
+        box-sizing: border-box;
+    }
+
+
+    /* =========================================
+       FOND
+       ========================================= */
+
+    .fond_projet {
+        top: 30px;
+        left: 50%;
+
+        width: 95%;
+        height: calc(100% - 60px);
+
+        transform: translateX(-50%);
+
+        border-radius: 15px;
+    }
+
+
+    /* =========================================
+       TITRE
+       ========================================= */
+
+    .titre_projet {
+
+        font-size: clamp(40px, 10vw, 60px);
+
+        text-align: center;
+
+        width: 100%;
+
+        letter-spacing: -1px;
+
+    }
+
+
+    /* =========================================
+       MUSIQUE
+       ========================================= */
+
+    .music-box {
+
+        width: 100%;
+
+        display: flex;
+        justify-content: center;
+
+    }
+
+
+    .controle_musique {
+
+        justify-content: center;
+
+        flex-wrap: wrap;
+
+    }
+
+
+    #volume {
+
+        width: 150px;
+
+    }
+
+
+    .controle_musique:hover .volume-slider {
+
+        width: 150px;
+
+    }
+
+
+    /* =========================================
+       VIEWER 3D
+       ========================================= */
+
+    .viewer {
+
+        width: 100%;
+
+        height: 550px;
+
+        position: relative;
+
+        top: auto;
+
+        display: flex;
+
+        justify-content: center;
+
+        align-items: center;
+
+    }
+
+
+    .modele3d {
+
+        width: min(80vw, 500px);
+
+        height: min(80vw, 500px);
+
+        border-radius: 15px;
+
+    }
+
+
+    model-viewer {
+
+        width: 100%;
+
+        height: 550px;
+
+    }
+
+
+    .btn_change_modele {
+
+        width: 35px;
+        height: 35px;
+
+        flex-shrink: 0;
+
+    }
+
+
+    /* =========================================
+       DESCRIPTION
+       ========================================= */
+
+    .resume {
+
+        width: 100%;
+
+        max-width: none;
+
+        padding: 20px 10px 40px;
+
+        box-sizing: border-box;
+
+    }
+
+
+    .resume h3 {
+
+        font-size: 24px;
+
+        letter-spacing: 3px;
+
+        margin-bottom: 20px;
+
+    }
+
+}
+
+
+/* =========================================
+   PETITS TÉLÉPHONES
+   ========================================= */
+
+@media (max-width: 500px) {
+
+    .page-projet {
+
+        padding: 60px 10px 40px;
+
+        row-gap: 15px;
+
+    }
+
+
+    .fond_projet {
+
+        width: 94%;
+
+        top: 20px;
+
+        height: calc(100% - 40px);
+
+        border-radius: 12px;
+
+    }
+
+
+    .titre_projet {
+
+        font-size: clamp(35px, 12vw, 50px);
+
+    }
+
+
+    /* Musique */
+
+    .controle_musique {
+
+        gap: 7px;
+
+    }
+
+
+    .volume-btn,
+    .btn_music,
+    #musique_precedente,
+    #musique_suivante {
+
+        width: 36px;
+        height: 36px;
+
+        font-size: 16px;
+
+    }
+
+
+    #volume {
+
+        width: 120px;
+
+    }
+
+
+    /* Viewer */
+
+    .viewer {
+
+        height: 420px;
+
+    }
+
+
+    .modele3d {
+
+        width: 75vw;
+
+        height: 75vw;
+
+        max-width: 350px;
+
+        max-height: 350px;
+
+    }
+
+
+    model-viewer {
+
+        height: 420px;
+
+    }
+
+
+    .btn_change_modele {
+
+        width: 30px;
+        height: 30px;
+
+        font-size: 16px;
+
+    }
+
+
+    /* Description */
+
+    .resume {
+
+        padding: 15px 5px 30px;
+
+    }
+
+
+    .resume h3 {
+
+        font-size: 21px;
+
+        letter-spacing: 2px;
+
+    }
+
+}
+
+.progression-musique {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 500px;
+    margin: 15px auto;
+}
+
+#progression {
+    flex: 1;
+    cursor: pointer;
+}
+
+#temps_actuel,
+#temps_total {
+    color: aliceblue;
+    font-size: 14px;
+    min-width: 35px;
+}
+
+#temps_total {
+    text-align: right;
+}
+
+.titre_projet {
+    color: white;
+    text-shadow:
+        -2px -2px 0 black,
+         2px -2px 0 black,
+        -2px  2px 0 black,
+         2px  2px 0 black;
+}
+

@@ -1,0 +1,844 @@
+/* =========================
+   JEU 1
+   ========================= */
+
+.accord {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+
+/* Accord à trouver */
+
+#accord_a_trouver {
+    grid-area: accord;
+
+    color: aliceblue;
+    font-size: 50px;
+    margin: 0;
+
+    text-align: center;
+}
+
+
+/* Informations */
+
+#text_verif,
+#entree,
+#score,
+#num_level {
+    color: aliceblue;
+    margin: 0;
+}
+
+
+/* =========================
+   GRILLE DES NOTES
+   ========================= */
+
+#grille_note {
+    grid-area: notes;
+
+    display: grid;
+    grid-template-columns: repeat(3, 70px);
+
+    gap: 15px;
+
+    justify-content: center;
+}
+
+
+/* =========================
+   BOUTONS NOTES
+   ========================= */
+
+.btn_acc {
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 12px;
+
+    font-size: 25px;
+
+    text-decoration: none;
+    color: white;
+
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+
+    transition: 0.2s;
+
+    cursor: pointer;
+}
+
+.btn_acc:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.25);
+}
+
+
+/* =========================
+   BOUTONS PRINCIPAUX
+   ========================= */
+
+#btn_changer_accord,
+#btn_verif,
+.btn_action_sec {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 12px 24px;
+
+    font-size: 25px;
+
+    text-decoration: none;
+    color: white;
+
+    background: rgba(5, 180, 233, 0.507);
+    backdrop-filter: blur(10px);
+
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+
+    transition: 0.2s;
+
+    cursor: pointer;
+}
+
+
+#btn_changer_accord,
+#btn_verif {
+
+    width: 120px;
+    height: 50px;
+
+    box-sizing: border-box;
+}
+
+
+#btn_changer_accord {
+    grid-area: suivant;
+    justify-self: center;
+}
+
+
+#btn_verif {
+    grid-area: verifier;
+    justify-self: center;
+}
+
+
+#btn_changer_accord:hover,
+#btn_verif:hover,
+.btn_action_sec:hover {
+
+    transform: translateY(-2px);
+
+    background: rgba(6, 125, 194, 0.596);
+}
+
+
+/* =========================
+   OUTILS
+   ========================= */
+
+#outils {
+    grid-area: outils;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+
+.btn_action_sec {
+
+    width: 100px;
+    height: 50px;
+
+    padding: 10px;
+
+    font-size: 22px;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   CONTENEURS DES JEUX
+   ========================= */
+
+#jeu_1,
+#jeu_2,
+#page_compte,
+#page_connexion,
+#page_inscription {
+
+    width: 70%;
+
+    min-height: 620px;
+    
+    box-sizing: border-box;
+
+    margin: 200px auto 0;
+}
+
+
+/* =========================
+   JEU 1
+   ========================= */
+
+#jeu_1 {
+
+    display: grid;
+
+    /*
+       3 colonnes :
+       gauche = jeu
+       milieu = boutons
+       droite = scores
+    */
+
+    grid-template-columns: 220px 150px 220px;
+
+    grid-template-rows: auto auto auto auto;
+
+    grid-template-areas:
+
+        "accord score level"
+
+        "entree verif ."
+
+        "notes outils ."
+
+        "verifier suivant .";
+
+    column-gap: 25px;
+    row-gap: 18px;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px;
+
+    background: rgba(7, 7, 7, 0.623);
+    backdrop-filter: blur(8px);
+
+    border: 2px solid rgba(255, 255, 255, 0.637);
+    border-radius: 12px;
+}
+
+
+/* =========================
+   ENTRÉE
+   ========================= */
+
+#entree {
+
+    grid-area: entree;
+
+    min-width: 180px;
+    min-height: 58px;
+
+    padding: 10px 15px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+
+    font-size: 30px;
+
+    background: rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(10px);
+
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   VÉRIFICATION
+   ========================= */
+
+#text_verif {
+
+    grid-area: verif;
+
+    width: 200px;
+
+    justify-self: center;
+
+    font-size: 30px;
+
+    text-align: center;
+}
+
+
+/* =========================
+   SCORE
+   ========================= */
+
+#score {
+
+    grid-area: score;
+
+    justify-self: center;
+
+    width: 200px;
+
+    font-size: 45px;
+
+    text-align: center;
+}
+
+
+/* =========================
+   NIVEAU
+   ========================= */
+
+#num_level {
+
+    grid-area: level;
+
+    justify-self: center;
+
+    width: 200px;
+
+    font-size: 45px;
+
+    text-align: center;
+}
+
+
+/* =========================
+   JEU 2 / COMPTE / CONNEXION
+   ========================= */
+
+#jeu_2,
+#page_compte,
+#page_connexion,
+#page_inscription {
+
+    display: none;
+
+    padding: 50px;
+
+    background: rgba(7, 7, 7, 0.623);
+    backdrop-filter: blur(8px);
+
+    border: 2px solid rgba(255, 255, 255, 0.637);
+    border-radius: 12px;
+
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* =========================
+   JEU 2
+   ========================= */
+
+#accord_qui_defile {
+
+    color: white;
+
+    font-size: 100px;
+
+    margin: 50px;
+
+    text-align: center;
+
+    transition: transform 0.15s;
+}
+
+
+#bpm_affichage {
+
+    color: white;
+
+    font-size: 25px;
+
+    text-align: center;
+}
+
+
+#bpm_slider {
+
+    width: 300px;
+
+    max-width: 100%;
+}
+
+
+#boutons_bpm {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-top: 20px;
+}
+
+
+#btn_start_bpm,
+#btn_stop_bpm {
+
+    padding: 12px 25px;
+
+    font-size: 20px;
+
+    color: white;
+
+    background: rgba(5, 180, 233, 0.507);
+
+    border: 2px solid rgba(255, 255, 255, 0.3);
+
+    border-radius: 12px;
+
+    cursor: pointer;
+}
+
+
+/* =========================
+   COMPTE
+   ========================= */
+
+.btn_acceder_au_compte {
+
+    position: absolute;
+
+    top: 5px;
+    right: 5px;
+
+    font-size: 25px;
+
+    color: blueviolet;
+}
+
+
+.txt_jeu {
+
+    color: aliceblue;
+
+    font-size: 50px;
+
+    margin: 0;
+
+    text-align: center;
+}
+
+
+#defilement_accord_txt {
+
+    margin-top: 10px;
+}
+
+
+.btn_jeu {
+
+    padding: 12px 25px;
+
+    font-size: 20px;
+
+    color: white;
+
+    background: rgba(5, 180, 233, 0.507);
+
+    border: 2px solid rgba(255, 255, 255, 0.3);
+
+    border-radius: 12px;
+
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   TABLETTE
+   ===================================================== */
+
+@media (max-width: 1100px) {
+
+    #jeu_1,
+    #jeu_2,
+    #page_compte,
+    #page_connexion,
+    #page_inscription {
+
+        width: 80%;
+    }
+
+
+    #jeu_1 {
+
+        grid-template-columns: 200px 130px 180px;
+
+        padding: 30px;
+
+        column-gap: 15px;
+    }
+
+
+    #score,
+    #num_level {
+
+        width: 160px;
+
+        font-size: 38px;
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 700px) {
+
+    body {
+
+        margin: 0;
+
+        padding: 10px;
+
+        box-sizing: border-box;
+    }
+
+
+    /* =========================
+       CONTENEURS
+       ========================= */
+
+    #jeu_1,
+    #jeu_2,
+    #page_compte,
+    #page_connexion,
+    #page_inscription {
+
+        width: 95%;
+
+        max-width: 500px;
+
+        margin-top: 80px;
+
+        box-sizing: border-box;
+    }
+
+
+    /* =========================
+       JEU 1
+       ========================= */
+
+    #jeu_1 {
+
+        grid-template-columns: 1fr;
+
+        grid-template-rows: auto;
+
+        grid-template-areas:
+
+            "accord"
+
+            "score"
+
+            "level"
+
+            "entree"
+
+            "verif"
+
+            "notes"
+
+            "outils"
+
+            "verifier"
+
+            "suivant";
+
+        padding: 30px 15px 40px;
+
+        column-gap: 0;
+
+        row-gap: 18px;
+    }
+
+
+    /* =========================
+       ACCORD
+       ========================= */
+
+    #accord_a_trouver {
+
+        font-size: 40px;
+
+        text-align: center;
+
+        max-width: 100%;
+    }
+
+
+    /* =========================
+       SCORE / NIVEAU
+       ========================= */
+
+    #score,
+    #num_level {
+
+        width: auto;
+
+        font-size: 35px;
+
+        margin: 0;
+
+        justify-self: center;
+
+        text-align: center;
+    }
+
+
+    #text_verif {
+
+        width: auto;
+
+        margin: 0;
+
+        font-size: 24px;
+
+        text-align: center;
+    }
+
+
+    /* =========================
+       ENTRÉE
+       ========================= */
+
+    #entree {
+
+        width: 90%;
+
+        max-width: 250px;
+
+        min-width: 0;
+
+        justify-self: center;
+
+        font-size: 25px;
+    }
+
+
+    /* =========================
+       GRILLE NOTES
+       ========================= */
+
+    #grille_note {
+
+        grid-template-columns: repeat(3, 60px);
+
+        gap: 12px;
+
+        justify-content: center;
+    }
+
+
+    .btn_acc {
+
+        width: 60px;
+
+        height: 60px;
+
+        padding: 0;
+
+        font-size: 22px;
+
+        box-sizing: border-box;
+    }
+
+
+    /* =========================
+       OUTILS
+       ========================= */
+
+    #outils {
+
+        width: 100%;
+
+        align-items: center;
+    }
+
+
+    .btn_action_sec {
+
+        width: 120px;
+
+        height: 50px;
+
+        font-size: 20px;
+    }
+
+
+    /* =========================
+       BOUTONS
+       ========================= */
+
+    #btn_changer_accord,
+    #btn_verif {
+
+        width: 140px;
+
+        height: 50px;
+
+        font-size: 20px;
+    }
+
+
+
+
+    #accord_qui_defile {
+
+        font-size: clamp(55px, 18vw, 90px);
+
+        margin: 30px 10px;
+
+        text-align: center;
+    }
+
+
+    #bpm_affichage {
+
+        font-size: 22px;
+
+        text-align: center;
+    }
+
+
+    #bpm_slider {
+
+        width: 80%;
+
+        max-width: 300px;
+    }
+
+
+    #boutons_bpm {
+
+        flex-direction: column;
+
+        align-items: center;
+
+        width: 100%;
+    }
+
+
+    #btn_start_bpm,
+    #btn_stop_bpm {
+
+        width: 150px;
+
+        font-size: 18px;
+    }
+
+
+    /* =========================
+       TEXTES
+       ========================= */
+
+    .txt_jeu {
+
+        font-size: clamp(30px, 8vw, 50px);
+
+        text-align: center;
+    }
+
+
+    .btn_acceder_au_compte {
+
+        font-size: 20px;
+    }
+
+}
+
+
+/* =====================================================
+   TRÈS PETITS TÉLÉPHONES
+   ===================================================== */
+
+@media (max-width: 400px) {
+
+    #jeu_1,
+    #jeu_2,
+    #page_compte,
+    #page_connexion,
+    #page_inscription {
+
+        width: 100%;
+
+        border-radius: 8px;
+
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+
+    #accord_a_trouver {
+
+        font-size: 32px;
+    }
+
+
+    #accord_qui_defile {
+
+        font-size: 50px;
+    }
+
+
+    #grille_note {
+
+        grid-template-columns: repeat(3, 55px);
+
+        gap: 10px;
+    }
+
+
+    .btn_acc {
+
+        width: 55px;
+
+        height: 55px;
+    }
+
+
+    #score,
+    #num_level {
+
+        font-size: 30px;
+    }
+
+
+    #entree {
+
+        font-size: 22px;
+    }
+
+}
